@@ -81,7 +81,7 @@ $isLoggedIn = isset($_SESSION['user_id']);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?php echo htmlspecialchars($product['name']); ?> - BrandX</title>
+    <title><?php echo htmlspecialchars($product['name']); ?> - Royals</title>
     <meta name="description" content="<?php echo htmlspecialchars($product['description']); ?>">
     <meta property="og:title" content="<?php echo htmlspecialchars($product['name']); ?>">
     <meta property="og:description" content="<?php echo htmlspecialchars($product['description']); ?>">
@@ -547,6 +547,30 @@ img {
             font-size: 1.8rem;
         }
 
+        .title-product-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+
+        .title-product-header .inline-close-btn {
+            background: none;
+            border: none;
+            color: var(--product-accent);
+            font-size: 1.3rem;
+            cursor: pointer;
+            line-height: 1;
+            padding: 0 4px;
+            opacity: 0.75;
+            transition: opacity 0.2s, transform 0.2s;
+        }
+
+        .title-product-header .inline-close-btn:hover {
+            opacity: 1;
+            transform: scale(1.2);
+        }
+
         .product-price {
             font-size: 1.8rem;
             font-weight: 700;
@@ -589,7 +613,8 @@ img {
 
         .close-btn {
             background: none;
-            color: var(--product-accent)
+            color: var(--product-accent);
+            border-color: var(--product-accent);
         }
 
         .price-stock {
@@ -1545,7 +1570,10 @@ img {
                     </div>
                     
                     <div id="productDescription" class="product-description-panel">
-                        <h3 class="title-product">Product details</h3>
+                        <div class="title-product-header">
+                            <h3 class="title-product" style="margin:0;">Product details</h3>
+                            <button class="inline-close-btn" onclick="toggleDetails()" title="Close">&times;</button>
+                        </div>
                         <p class="product-description"><?php echo nl2br(htmlspecialchars($product['description'])); ?></p>
                         <div class="details-toggle2" id="detailsToggle2">
                             <button class="close-btn" onclick="toggleDetails()">

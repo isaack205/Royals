@@ -286,12 +286,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <!-- Center Section: Countdown, Title, Newsletter -->
         <div class="lock-section-center">
             <div class="countdown" id="countdown">Loading countdown...</div>
-            <h1>SITE CLOSED</h1>
+            <!-- <h1>SITE CLOSED</h1> -->
 
             <div class="newsletter">
                 <form method="POST" action="lock.php?redirect=<?php echo urlencode($redirectPath); ?>" style="display: flex; flex-direction: column; gap: 10px;">
                     <input type="hidden" name="form_type" value="newsletter">
-                    <label for="newsletter_email" style="text-align: center;">Be the first to know when we drop.</label>
+                    <!-- <label for="newsletter_email" style="text-align: center;">Be the first to know when we drop.</label> -->
                     <div class="input-wrapper">
                         <input id="newsletter_email" name="newsletter_email" type="email" placeholder="E-mail">
                         <button type="submit" class="input-arrow" title="Subscribe" aria-label="Subscribe">

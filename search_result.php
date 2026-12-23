@@ -144,7 +144,7 @@ include('header.php');
             text-overflow: ellipsis;
             color: var(--accent);
             font-family: 'Poppins', 'Montserrat', sans-serif;
-            font-weight: 300; /* slim */
+            font-weight: bold;
             letter-spacing: 0.2px;
         }
 
@@ -169,7 +169,6 @@ include('header.php');
 
         .current-price {
             color: var(--accent);
-            font-weight: bold;
             font-size: 1rem;
         }
 
@@ -329,18 +328,18 @@ include('header.php');
                     <a href="product.php?id=<?php echo $product['id']; ?>" class="product-link"></a>
                     <div class="product-image">
                         <img src="uploads/<?php echo htmlspecialchars($product['image']); ?>" alt="<?php echo htmlspecialchars($product['name']); ?>" loading="lazy">
-                        <div class="product-hover-actions">
+                        <!-- <div class="product-hover-actions">
                             <button class="quickview-btn" onclick="event.stopPropagation(); quickView(<?php echo $product['id']; ?>)">
                                 <i class="fas fa-eye"></i>
                             </button>
                             <button class="wishlist-btn" onclick="event.stopPropagation()">
                                 <i class="far fa-heart"></i>
                             </button>
-                        </div>
+                        </div> -->
                     </div>
                     <div class="product-details">
                         <h3 class="product-title"><?php echo htmlspecialchars($product['name']); ?></h3>
-                        <?php if ($product['rating']): ?>
+                        <!-- <?php if ($product['rating']): ?>
                             <div class="product-rating">
                                 <?php 
                                 $fullStars = floor($product['rating']);
@@ -357,7 +356,7 @@ include('header.php');
                                 }
                                 ?>
                             </div>
-                        <?php endif; ?>
+                        <?php endif; ?> -->
                         <div class="price-container">
                             <span class="current-price">Ksh <?php echo isset($product['price_ksh']) ? number_format($product['price_ksh'], 2) : '0.00'; ?></span>
                         </div>

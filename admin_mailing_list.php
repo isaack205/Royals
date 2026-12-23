@@ -43,6 +43,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['send_blast'])) {
                             Royals Co. | <a href='https://royals.co.ke' style='color:#00d2ff;'>royals.co.ke</a>
                         </p>
                     </div>";
+                // Attach uploaded image if provided
+                if (isset($_FILES['attachment']) && $_FILES['attachment']['error'] === UPLOAD_ERR_OK) {
+                    $mail->addAttachment($_FILES['attachment']['tmp_name'], $_FILES['attachment']['name']);
+                }
                 $mail->AltBody = strip_tags($body);
                 $mail->send();
                 $sent++;
@@ -158,10 +162,11 @@ include('adminheader.php');
     <!-- Email Blast Form -->
     <div class="card">
         <h3><i class="fas fa-paper-plane"></i> Send Email Blast</h3>
-        <form method="POST" id="emailBlastForm" onsubmit="handleEmailSubmit(event)">
+        <form method="POST" enctype="multipart/form-data" id="emailBlastForm" onsubmit="handleEmailSubmit(event)">
             <input type="hidden" name="send_blast" value="1">
             <input type="text" name="subject" placeholder="Email subject..." required>
             <textarea name="body" placeholder="Write your message here...&#10;&#10;It will be styled automatically with Royals branding." required></textarea>
+                <input type="file" name="attachment" accept="image/*" style="margin-top:0.5rem;" />
             <button type="submit" id="submitBlastBtn" class="btn btn-accent">
                 <i class="fas fa-paper-plane"></i> Send to All <?= count($subscribers) ?> Subscribers
             </button>

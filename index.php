@@ -216,6 +216,7 @@ include('header.php');
 }
 
 .product-title {
+    font-weight: bold;
     font-size: 0.75rem;
     margin-bottom: 0.5rem;
     white-space: nowrap;
@@ -223,7 +224,6 @@ include('header.php');
     text-overflow: ellipsis;
     color: var(--accent);
     font-family: 'Poppins', 'Montserrat', sans-serif;
-    font-weight: 300; /* slim */
     letter-spacing: 0.2px;
 }
 
@@ -248,7 +248,6 @@ include('header.php');
 
 .current-price {
     color: var(--accent);
-    font-weight: bold;
     font-size: 1rem;
 }
 

@@ -4,11 +4,14 @@ include('db.php');
 
 // Function to check if the user is logged in via cookie
 function checkAuth() {
-    // Check if the user is logged in via cookie
-    if (isset($_COOKIE['user_email'])) {
-        return $_COOKIE['user_email'];  // Return the user's email if cookie is present
+    // Check if the user is logged in via the JSON cookie 'user_data'
+    if (isset($_COOKIE['user_data'])) {
+        $data = json_decode($_COOKIE['user_data'], true);
+        if (isset($data['user_email'])) {
+            return $data['user_email']; // Return the user's email if cookie is present
+        }
     }
-    return false;  // User is not logged in
+    return false; // User is not logged in
 }
 
 // Function to handle login (set cookie with database validation)

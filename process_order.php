@@ -6,6 +6,7 @@
 
 require_once('auth/auth_helper.php');
 require_once('db.php');
+require_once('mailer_order.php');
 
 header('Content-Type: application/json');
 
@@ -84,6 +85,18 @@ try {
     ]);
 
     $orderId = $pdo->lastInsertId();
+
+    // ── Send order confirmation email to customer ─────────────────────
+    sendOrderConfirmationEmail(
+        $email,
+        $name,
+        (int)$orderId,
+        $amount,
+        $orderItemsArray,
+        $address,
+        'Cash on Delivery'
+    );
+    // ─────────────────────────────────────────────────────────────────
 
     error_log('✓ Pay on Delivery order created! Order ID: ' . $orderId);
     error_log('Customer: ' . $name . ' (' . $email . ')');

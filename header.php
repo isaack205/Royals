@@ -456,8 +456,8 @@ header.main-header {
     width: 300px;
     max-width: 90%;
     height: 100vh;
-    background-color: var(--card-bg);
-    box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+    background-color: #000;
+    color: #fff;
     z-index: 1000;
     transition: left 0.3s;
     padding: 20px;
@@ -482,7 +482,7 @@ header.main-header {
 .off-screen-menu a {
     display: block;
     padding: 8px 0;
-    color: var(--text);
+    color: #fff;
     font-weight: 500;
     transition: color 0.3s;
     text-decoration: none;
@@ -525,7 +525,9 @@ header.main-header {
     z-index: 1001;
     transition: right 0.3s;
     padding: 20px;
-    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
 }
 
 .cart-modal.active {
@@ -555,7 +557,10 @@ header.main-header {
 }
 
 .cart-items {
+    flex: 1 1 auto;
+    min-height: 0;
     margin-bottom: 20px;
+    overflow-y: auto;
 }
 
 .cart-item {
@@ -626,6 +631,7 @@ header.main-header {
 }
 
 .cart-total {
+    flex: 0 0 auto;
     font-size: 1.2rem;
     font-weight: bold;
     margin: 20px 0;
@@ -633,6 +639,7 @@ header.main-header {
 }
 
 .cart-actions {
+    flex: 0 0 auto;
     display: flex;
     flex-direction: column;
     gap: 10px;

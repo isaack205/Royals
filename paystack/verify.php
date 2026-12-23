@@ -6,6 +6,7 @@
 require_once('../auth/auth_helper.php');
 require_once('../db.php');
 require_once('config.php');
+require_once('../mailer_order.php');
 
 $reference = $_GET['reference'] ?? '';
 
@@ -131,6 +132,18 @@ try {
     ]);
 
     $orderId = $pdo->lastInsertId();
+
+    // ── Send order confirmation email to customer ───────────────────
+    sendOrderConfirmationEmail(
+        $email,
+        $name,
+        (int)$orderId,
+        $amount,
+        $orderItemsArray,
+        $address,
+        'Paystack (Ref: ' . $reference . ')'
+    );
+    // ────────────────────────────────────────────────────────────
 
     error_log('✓ Order created successfully! Order ID: ' . $orderId);
     error_log('Customer: ' . $name . ' (' . $email . ')');
