@@ -47,7 +47,9 @@ composer.lock
 
 # Uploaded files (user content)
 htdocs/uploads/
-/uploads/
+/uploads/*
+!/uploads/locked-anime-web.mp4
+!/uploads/locked-logo-trimmed.jpg
 /public/uploads/
 
 # Temporary files

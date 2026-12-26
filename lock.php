@@ -75,14 +75,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
-            --bg: #000000;
-            --card: #0f0f0f;
-            --text: #f4f4f4;
-            --muted: #a8a8a8;
-            --accent: #00d2ff;
+            --text: #171717;
+            --muted: #737373;
+            --accent: #171717;
             --danger: #ff5757;
-            --success: #3ddc97;
-            --border: #1f1f1f;
+            --success: #21834a;
+            --border: #dedede;
         }
 
         * {
@@ -93,175 +91,118 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         body {
             min-height: 100vh;
-            background: #000000;
+            background: #ffffff;
             color: var(--text);
-            font-family: 'Trebuchet MS', 'Segoe UI', sans-serif;
-            display: grid;
-            place-items: center;
-            padding: 24px;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            padding: 36px 20px;
         }
 
         .lock-wrap {
             width: 100%;
-            max-width: 520px;
-            background: #000000;
-            padding: 28px 24px;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+            max-width: 720px;
             display: flex;
             flex-direction: column;
-            min-height: auto;
-        }
-
-        .countdown {
+            align-items: center;
             text-align: center;
-            margin-bottom: 16px;
-            color: var(--accent);
-            letter-spacing: 0.8px;
-            font-weight: 700;
-        }
-
-        .logo-box {
-            display: flex;
-            justify-content: center;
-            margin-bottom: 18px;
-        }
-
-        .logo-box img {
-            width: 230px;
-            height: 190px;
-            border-radius: 50%;
-            object-fit: cover;
-            background: #050505;
-        }
-
-        h1 {
-            text-align: center;
-            font-size: 1.3rem;
-            margin-bottom: 18px;
-        }
-
-        .muted {
-            text-align: center;
-            color: var(--muted);
-            margin-bottom: 18px;
-            font-size: 0.95rem;
-        }
-
-        form {
-            display: grid;
-            gap: 10px;
-            margin-bottom: 18px;
-        }
-
-        label {
-            font-size: 0.9rem;
-            color: var(--muted);
-        }
-
-        button {
-            border: none;
-            background: linear-gradient(90deg, #0099cc, #00d2ff);
-            color: #021118;
-            border-radius: 10px;
-            padding: 11px 12px;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
-        .lock-wrap {
-            display: flex;
-            flex-direction: column;
-            height: auto;
-            min-height: auto;
-        }
-
-        .lock-wrap a {
-            font-size: 1.7rem;
         }
 
         .lock-section-top {
-            display: flex;
-            justify-content: center;
-            margin-bottom: 30px;
+            margin-bottom: 22px;
         }
 
-        .lock-section-center {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            margin-bottom: 30px;
-            text-align: center;
-        }
-        
-        .lock-section-center {
-            color: #ec0a0a;
+        .logo-box img {
+            display: block;
+            width: 220px;
+            max-width: 100%;
+            height: auto;
+            object-fit: contain;
         }
 
-        .lock-section-bottom {
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-end;
-            align-items: center;
+        .launch-video {
+            display: block;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+            background: #f2f2f2;
+            margin-bottom: 22px;
+        }
+
+        .launch-date {
+            color: var(--muted);
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .launch-date:empty {
+            display: none;
+        }
+
+        .countdown {
+            display: inline-flex;
+            justify-content: center;
+            min-width: 170px;
+            padding: 9px 18px;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            color: var(--text);
+            font-size: 0.95rem;
+            font-variant-numeric: tabular-nums;
+            font-weight: 700;
+            letter-spacing: 0.04em;
         }
 
         .newsletter {
-            margin-top: 50px;
-            border-top: none;
-            padding-top: 0;
-            margin-bottom: 20px;
+            width: min(100%, 420px);
+            margin-top: 28px;
         }
 
-        .newsletter h2 {
-            font-size: 1rem;
-            margin-bottom: 8px;
+        .newsletter h1 {
+            font-size: clamp(1.4rem, 4vw, 1.8rem);
+            margin-bottom: 18px;
         }
 
-        .input-wrapper {
-            position: relative;
-            display: flex;
-            align-items: center;
+        .newsletter form {
+            display: grid;
+            gap: 10px;
         }
 
-        input[type='password'],
-        input[type='email'] {
+        .newsletter input[type='email'] {
             width: 100%;
-            border: 1px solid #eee9e9;
-            background: #fbf8f8;
-            border-radius: 10px;
-            padding: 11px 12px;
-            padding-right: 40px;
+            min-height: 48px;
+            padding: 12px 14px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            background: #ffffff;
+            color: var(--text);
+            font: inherit;
             outline: none;
-            color: #050404;
         }
 
-        input:focus {
-            border-color: var(--accent);
+        .newsletter input[type='email']:focus {
+            border-color: var(--text);
         }
 
-        .input-arrow {
-            position: absolute;
-            right: 12px;
-            background: none;
-            border: none;
-            color: #00d2ff;
-            font-size: 1.2rem;
+        .newsletter button {
+            min-height: 48px;
+            border: 1px solid #1877f2;
+            border-radius: 4px;
+            background: #1877f2;
+            color: #ffffff;
+            font: inherit;
+            font-weight: 700;
             cursor: pointer;
-            padding: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 24px;
-            height: 24px;
         }
 
-        .input-arrow:hover {
-            color: #00e6ff;
+        .newsletter button:hover {
+            background: #0f66d0;
+            border-color: #0f66d0;
         }
 
         .message {
-            margin-top: 8px;
+            margin-top: 2px;
             font-size: 0.9rem;
         }
 
@@ -272,43 +213,87 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         .success {
             color: var(--success);
         }
+
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            margin-top: 36px;
+            border-radius: 10px;
+            background: linear-gradient(45deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5);
+            color: #ffffff;
+            font-size: 1.3rem;
+            text-decoration: none;
+            transition: filter 160ms ease, transform 160ms ease;
+        }
+
+        .social-link:hover {
+            filter: brightness(0.92);
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 480px) {
+            body {
+                min-height: 100vh;
+                min-height: 100svh;
+                padding: 24px 16px;
+            }
+
+            .lock-wrap {
+                min-height: calc(100vh - 48px);
+                min-height: calc(100svh - 48px);
+                justify-content: space-between;
+            }
+
+            .lock-section-top,
+            .launch-video,
+            .newsletter,
+            .social-link {
+                margin-top: 0;
+                margin-bottom: 0;
+            }
+
+            .logo-box img {
+                width: 180px;
+            }
+        }
     </style>
 </head>
 <body>
     <div class="lock-wrap">
-        <!-- Top Section: Logo -->
         <div class="lock-section-top">
             <div class="logo-box">
-                <img src="/uploads/lock.jpeg" alt="Royals Lock Logo">
+                <img src="/uploads/locked-logo-trimmed.jpg" alt="Royals">
             </div>
         </div>
 
-        <!-- Center Section: Countdown, Title, Newsletter -->
-        <div class="lock-section-center">
-            <div class="countdown" id="countdown">Loading countdown...</div>
-            <!-- <h1>SITE CLOSED</h1> -->
+        <video class="launch-video" autoplay muted loop playsinline aria-label="Royals launch preview">
+            <source src="/uploads/locked-anime-web.mp4" type="video/mp4">
+        </video>
 
-            <div class="newsletter">
-                <form method="POST" action="lock.php?redirect=<?php echo urlencode($redirectPath); ?>" style="display: flex; flex-direction: column; gap: 10px;">
-                    <input type="hidden" name="form_type" value="newsletter">
-                    <!-- <label for="newsletter_email" style="text-align: center;">Be the first to know when we drop.</label> -->
-                    <div class="input-wrapper">
-                        <input id="newsletter_email" name="newsletter_email" type="email" placeholder="E-mail">
-                        <button type="submit" class="input-arrow" title="Subscribe" aria-label="Subscribe">
-                            <i class="fas fa-arrow-right"></i>
-                        </button>
-                    </div>
-                    <?php if ($newsletterError !== ''): ?>
-                        <p class="message error"><?php echo htmlspecialchars($newsletterError); ?></p>
-                    <?php endif; ?>
-                    <?php if ($newsletterMessage !== ''): ?>
-                        <p class="message success"><?php echo htmlspecialchars($newsletterMessage); ?></p>
-                    <?php endif; ?>
-                </form>
-        <p style="text-align: center; margin-top: 20px; font-size: 0.9rem;">
-            <a href="mailto:info@royals.co.ke" style="color: var(--accent); text-decoration: none;"><i class="fas fa-envelope"></i></a>
-        </p>
-    </div>
+        <p class="launch-date"><?php if (!empty($unlockAt)) echo htmlspecialchars(date('l, F j, Y | g:i A T', strtotime($unlockAt)), ENT_QUOTES, 'UTF-8'); ?></p>
+        <div class="countdown" id="countdown" aria-live="off">Loading countdown...</div>
+
+        <section class="newsletter" aria-labelledby="waitlist-title">
+            <h1 id="waitlist-title">Join the waitlist</h1>
+            <form method="POST" action="lock.php?redirect=<?php echo urlencode($redirectPath); ?>">
+                <input type="hidden" name="form_type" value="newsletter">
+                <input id="newsletter_email" name="newsletter_email" type="email" placeholder="Email address" aria-label="Email address">
+                <button type="submit">Join waitlist</button>
+                <?php if ($newsletterError !== ''): ?>
+                    <p class="message error"><?php echo htmlspecialchars($newsletterError); ?></p>
+                <?php endif; ?>
+                <?php if ($newsletterMessage !== ''): ?>
+                    <p class="message success"><?php echo htmlspecialchars($newsletterMessage); ?></p>
+                <?php endif; ?>
+            </form>
+        </section>
+
+        <a class="social-link" href="https://www.instagram.com/Royals.ke/" aria-label="Instagram">
+            <i class="fab fa-instagram" aria-hidden="true"></i>
+        </a>
 
     <script>
         (function () {
